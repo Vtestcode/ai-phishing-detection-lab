@@ -9,6 +9,7 @@ __pycache__/
 .env
 .env.*
 !.env.example
+.python-version.local
 
 venv/
 .venv/
@@ -17,16 +18,24 @@ backend/.venv/
 
 node_modules/
 frontend/node_modules/
+frontend/.vite/
 
 dist/
 build/
 frontend/dist/
 backend/static/
+coverage/
+htmlcov/
+.coverage
+.coverage.*
 
 *.db
 backend/phishing_lab.db
 
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 .DS_Store
 Thumbs.db
 .idea/

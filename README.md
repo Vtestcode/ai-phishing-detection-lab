@@ -9,33 +9,6 @@ An end-to-end web application that detects phishing emails with a machine learni
 - Log detections and quiz answers to SQLite
 - Expose backend stats through a FastAPI API
 
-## Tech Stack
-
-| Layer | Technology |
-| --- | --- |
-| Backend | Python, FastAPI, Uvicorn |
-| Frontend | React, TypeScript, Vite |
-| ML | scikit-learn |
-| Storage | SQLite |
-
-## Project Structure
-
-```text
-phishing-lab/
-|-- backend/
-|   |-- app/
-|   |-- data/
-|   |-- tests/
-|   |-- requirements.txt
-|   `-- train_model.py
-|-- frontend/
-|   |-- src/
-|   |-- package.json
-|   `-- vite.config.ts
-|-- run_dev.ps1
-|-- build_and_serve.ps1
-`-- build_frontend.sh
-```
 
 ## Requirements
 
@@ -180,14 +153,8 @@ cd .\backend
 ```
 
 ## Environment Variables
-
-| Variable | Default | Description |
-| --- | --- | --- |
-| `DB_PATH` | `phishing_lab.db` | SQLite database path |
-| `CORS_ORIGINS` | `http://localhost:5173,...` | Allowed frontend origins |
-| `LLM_API_KEY` | empty | API key if you replace the mock LLM |
-| `SERVE_FRONTEND` | `false` | Serve the built frontend from FastAPI |
-| `PORT` | set by host | Server port for deployment |
+Create env file and copy below
+LLM_API_KEY= YOUR-KEY-HERE
 
 ## API Endpoints
 
@@ -201,64 +168,6 @@ cd .\backend
 ## Replace The Mock LLM
 
 Update `backend/app/llm_mock.py` if you want to replace the mock logic with a real LLM provider. Set `LLM_API_KEY` in your environment and keep the same response shape used by the app.
-
-## Deployment Notes
-
-- The production process uses the root `Procfile`
-- The frontend is built during Heroku deploy and served by FastAPI from `backend/static`
-- SQLite is fine for demos and local use, but a server database is a better choice for production
-
-## Deploy To Heroku
-
-This repo is configured so Heroku can deploy it from the repository root.
-
-### One-time setup
-
-1. Install the Heroku CLI and log in.
-2. From the project root, initialize git if needed:
-
-```bash
-git init
-git add .
-git commit -m "Prepare Heroku deploy"
-```
-
-3. Create the app:
-
-```bash
-heroku create phishing-detection-lab
-```
-
-If the name is already taken, Heroku will ask for a different globally unique app name.
-
-4. Add buildpacks in this order:
-
-```bash
-heroku buildpacks:clear -a phishing-detection-lab
-heroku buildpacks:add --index 1 heroku/nodejs -a phishing-detection-lab
-heroku buildpacks:add --index 2 heroku/python -a phishing-detection-lab
-```
-
-### Deploy
-
-```bash
-git add .
-git commit -m "Deploy to Heroku"
-git push heroku HEAD:main
-```
-
-### Open the app
-
-```bash
-heroku open -a phishing-detection-lab
-```
-
-### Useful commands
-
-```bash
-heroku logs --tail -a phishing-detection-lab
-heroku ps -a phishing-detection-lab
-```
 
 ## License
 
