@@ -1,0 +1,10 @@
+{
+  "name": "phishing-detection-lab",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "heroku-postbuild": "npm --prefix frontend ci && npm --prefix frontend run build && rm -rf backend/static && mkdir -p backend/static && cp -r frontend/dist/. backend/static/"
+  }
+}
